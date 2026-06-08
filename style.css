@@ -1,0 +1,166 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+    color: #f0f6fc;
+}
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: #161b22;
+    border-bottom: 2px solid #30363d;
+}
+
+section{
+    background: #161b22;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid #30363d;
+}
+
+section h2{
+    margin-bottom: 10px;
+    border-left : 4px solid #58a6ff;
+    padding-left: 10px;
+}
+
+input, select {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+    background: #0d1117;
+    color: #e6edf3;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+input::placeholder {
+    color: #8b949e;
+}
+button {
+    background: #238636;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s;
+    width: 100%;
+}
+button:hover {
+    background: #2ea043;
+}
+button:active {
+    transform: scale(0.97);
+}
+#btn-refresh-random {
+    background: #8250df;
+}
+
+#btn-refresh-random:hover {
+    background: #9965f4;
+}
+
+#btn-clear-storage {
+    background: #da3633;
+}
+
+#btn-clear-storage:hover {
+    background: #f85149;
+}
+#random-pokemon-grid,
+#collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+.pokemon-card {
+    background: #0d1117;
+    border: 1px solid #3a414a;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    transition: 0.2s;
+    cursor: pointer;
+}
+.pokemon-card:hover {
+    border-color: #58a6ff;
+    transform: translateY(-3px);
+}
+
+.pokemon-card img {
+    width: 100px;
+    height: 100px;
+}
+
+progress {
+    width: 100%;
+    height: 14px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+progress::-webkit-progress-bar {
+    background: #30363d;
+}
+
+progress::-webkit-progress-value {
+    background: #258237;
+}
+
+#modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #161b22;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #30363d;
+    width: 90%;
+    max-width: 400px;
+    z-index: 1001;
+}
+#modal img {
+    display: block;
+    margin: auto;
+    width: 150px;
+}
+
+#modal[hidden] {
+    display: none;
+}
+#modal::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: -1;
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #161b22;
+    border-top: 2px solid #30363d;
+    margin-top: 40px;
+}
