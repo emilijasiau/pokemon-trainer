@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemonų treneris</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Pokemon Treneris</h1>
+    <button id="theme-toggle">Perjungti temą</button>
+    <p>REST API / PokeAPI</p>
+</header>
+ <main>
+   <section id="trainer-info">
+      <h2>Trenerio informacija</h2>
+
+      <p>Vardas: <span id="trainer-name">Pagrindinis treneris</span></p>
+      <p>Lygis: <span id="trainer-level">1</span></p>
+      <p>Sugauta: <span id="trainer-caught-count">0</span></p>
+      <p>XP: <span id="trainer-xp">0</span></p>
+
+      <progress id="xp-progress" value="0" max="100"></progress>
+      <p id="xp-label">0 / 100 XP iki kito lygio</p>
+
+      <button id="btn-random-encounter">Atsitiktinis Pokemonas</button>
+    </section>  
+
+
+ <section id="search-section">
+      <h2>Paieška:</h2>
+
+      <form id="search-form">
+        <input id="search-input" type="text" placeholder="Ieškok pagal vardą..." />
+        <button type="submit">Ieškoti</button>
+      </form>
+
+      <button id="btn-refresh-random">Gauti naujus 10</button>
+    </section>
+
+
+     <section id="random-pokemon-section">
+      <h2>Pradiniai Pokemonai</h2>
+      <article id="random-pokemon-grid"></article>
+    </section>
+
+    <section id="collection-section">
+      <h2>Mano kolekcija</h2>
+
+             <label>
+        Rikiuoti pagal:
+        <select id="collection-sort">
+          <option value="level">Lygį</option>
+          <option value="name">Vardą</option>
+        </select>
+      </label>
+
+      <input id="collection-search-input" type="text" placeholder="Ieškoti kolekcijoje..." />
+      <button id="btn-clear-collection-search">Išvalyti</button>
+
+      <article id="collection-grid"></article>
+      <p id="collection-empty" hidden>Kolekcija tuščia</p>
+    </section>
+
+     <section id="dashboard">
+      <h2>Statistika</h2>
+
+      <p>Iš viso sugauta: <span id="stat-total-caught">0</span></p>
+      <p>Stipriausias Pokémonas: <span id="stat-strongest">-</span></p>
+      <p>Aukščiausias lygis: <span id="stat-highest-level">-</span></p>
+      <p>Dažniausias tipas: <span id="stat-most-common-type">-</span></p>
+
+      <h3>XP</h3>
+      <p>Bendras XP: <span id="stat-total-xp">0</span></p>
+
+      <h3>Mėgstamiausi</h3>
+      <p>Mėgstamiausių kiekis: <span id="stat-favorites-count">0</span></p>
+
+      <h3>Pasiekimai</h3>
+      <ul>
+        <li><span id="ach-10-caught-icon">⬜</span> Sugauk 10 Pokemonų</li>
+        <li><span id="ach-25-caught-icon">⬜</span> Sugauk 25 Pokemonus</li>
+        <li><span id="ach-level-5-icon">⬜</span> Pasiek 5 trenerio lygį</li>
+      </ul>
+ <button id="btn-clear-storage">Išvalyti duomenis</button>
+    </section>
+</main>
+
+
+<section id="modal" hidden>
+    <h2 id="modal-title">Pokemon informacija</h2>
+
+    <img id="modal-img" alt="pokemon" />
+
+    <p><strong>Tipai:</strong></p>
+    <ul id="modal-types"></ul>
+
+    <p><strong>Gebėjimai:</strong></p>
+    <ul id="modal-abilities"></ul>
+
+    <p><strong>Svoris / Ūgis:</strong> <span id="modal-weight-height"></span></p>
+
+    <p><strong>Statistika:</strong></p>
+    <ul id="modal-stats"></ul>
+
+    <button id="modal-close">Uždaryti</button>
+  </section>
+
+ <footer>
+    <p>© 2026 Pokemon Treneris</p>
+  </footer>
+<script src="script.js"></script>
+</body>
+</html>
