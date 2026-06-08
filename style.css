@@ -1,3 +1,51 @@
+@media (max-width: 600px) {
+    section {
+        padding: 15px;
+    }
+    button {
+        width: 100%;
+        margin-top: 10px;
+    }
+    input, select {
+        width: 100%;
+    }
+#random-pokemon-grid,
+    #collection-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+    .pokemon-card img {
+        width: 80px;
+        height: 80px;
+    }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+    #random-pokemon-grid,
+    #collection-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+}
+@media (min-width: 900px) {
+    button {
+        width: auto;
+    }
+    input {
+        width: auto;
+    }
+}
+:root {
+    --bg: #2b2f35;
+    --panel: #161b22;
+    --text: #e6edf3;
+    --border: #30363d;
+}
+
+.light-theme {
+    --bg: #a0d3ac;
+    --panel: #b3c4b4;
+    --text: #220b0b;
+    --border: #8baaba;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -5,15 +53,16 @@
 body {
     margin: 0;
     padding: 0;
-    font-family: "Segoe UI", sans-serif;
-    background: #0d1117;
-    color: #e6edf3;
+    font-family: "Oxanium", sans-serif;
     line-height: 1.6;
+    background: var(--bg);
+    color: var(--text);
 }
 
 h1, h2, h3 {
     margin-top: 0;
-    color: #f0f6fc;
+    color: var(--text);
+    font-family: inherit;
 }
 
 main {
@@ -23,43 +72,47 @@ main {
     padding: 15px;
 }
 
-header {
-    text-align: center;
-    padding: 20px;
-    background: #161b22;
-    border-bottom: 2px solid #30363d;
-}
-
-section{
-    background: #161b22;
+header, footer, section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
     padding: 20px;
     margin-bottom: 20px;
-    border-radius: 12px;
-    border: 1px solid #30363d;
 }
 
-section h2{
+header {
+    text-align: center;
+    border-bottom: 2px solid var(--border);
+}
+
+footer {
+    text-align: center;
+    border-top: 2px solid var(--border);
+    margin-top: 40px;
+}
+
+section h2 {
     margin-bottom: 10px;
-    border-left : 4px solid #58a6ff;
+    border-left: 4px solid #58a6ff;
     padding-left: 10px;
 }
 
 input, select {
     padding: 10px;
     border-radius: 6px;
-    border: 1px solid #30363d;
-    background: #0d1117;
-    color: #e6edf3;
+    border: 1px solid var(--border);
     width: 100%;
     margin-bottom: 10px;
+    background: var(--bg);
+    color: var(--text);
 }
-
 input::placeholder {
     color: #8b949e;
 }
+
 button {
     background: #238636;
-    color: white;
+    color: var(--text);
     border: none;
     padding: 10px 14px;
     border-radius: 6px;
@@ -67,43 +120,51 @@ button {
     font-size: 15px;
     transition: 0.2s;
     width: 100%;
+    font-family: inherit;
+
 }
+
 button:hover {
     background: #2ea043;
 }
+
 button:active {
     transform: scale(0.97);
 }
+
 #btn-refresh-random {
-    background: #8250df;
+    background: #7b67a1;
 }
 
 #btn-refresh-random:hover {
-    background: #9965f4;
+    background: #2e0870;
 }
 
 #btn-clear-storage {
-    background: #da3633;
+    background: #6c4d4d;
 }
 
 #btn-clear-storage:hover {
     background: #f85149;
 }
+
 #random-pokemon-grid,
 #collection-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 15px;
 }
+
 .pokemon-card {
-    background: #0d1117;
-    border: 1px solid #3a414a;
+    background: var(--panel);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 12px;
     text-align: center;
     transition: 0.2s;
     cursor: pointer;
 }
+
 .pokemon-card:hover {
     border-color: #58a6ff;
     transform: translateY(-3px);
@@ -120,12 +181,13 @@ progress {
     border-radius: 6px;
     overflow: hidden;
 }
+
 progress::-webkit-progress-bar {
-    background: #30363d;
+    background: var(--border);
 }
 
 progress::-webkit-progress-value {
-    background: #258237;
+    background: #238636;
 }
 
 #modal {
@@ -157,10 +219,31 @@ progress::-webkit-progress-value {
     background: rgba(0,0,0,0.7);
     z-index: -1;
 }
-footer {
-    text-align: center;
-    padding: 20px;
-    background: #161b22;
-    border-top: 2px solid #30363d;
-    margin-top: 40px;
+
+.type-normal  { background: #A8A77A; }
+.type-fire    { background: #EE8130; }
+.type-water   { background: #6390F0; }
+.type-electric{ background: #F7D02C; }
+.type-grass   { background: #7AC74C; }
+.type-ice     { background: #96D9D6; }
+.type-fighting{ background: #C22E28; }
+.type-poison  { background: #A33EA1; }
+.type-ground  { background: #E2BF65; }
+.type-flying  { background: #A98FF3; }
+.type-psychic { background: #F95587; }
+.type-bug     { background: #A6B91A; }
+.type-rock    { background: #B6A136; }
+.type-ghost   { background: #735797; }
+.type-dragon  { background: #6F35FC; }
+.type-dark    { background: #705746; }
+.type-steel   { background: #B7B7CE; }
+.type-fairy   { background: #D685AD; }
+
+.type-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 12px;
+    margin: 2px;
 }
