@@ -190,34 +190,33 @@ progress::-webkit-progress-value {
     background: #238636;
 }
 
-#modal {
+#modal-overlay {
     position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: #161b22;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+#modal-overlay[hidden] {
+    display: none;
+}
+
+#modal {
     padding: 25px;
     border-radius: 12px;
     border: 1px solid #30363d;
     width: 90%;
     max-width: 400px;
-    z-index: 1001;
+    text-align: center;
 }
+
 #modal img {
     display: block;
     margin: auto;
     width: 150px;
-}
-
-#modal[hidden] {
-    display: none;
-}
-#modal::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.7);
-    z-index: -1;
 }
 
 .type-normal  { background: #A8A77A; }
@@ -246,4 +245,40 @@ progress::-webkit-progress-value {
     color: #fff;
     font-size: 12px;
     margin: 2px;
+}
+
+.pokemon-card {
+    position: relative;
+}
+.delete-checkbox {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    background: var(--panel);
+    cursor: pointer;
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    transition: 0.2s;
+}
+
+.delete-checkbox:hover {
+    border-color: #58a6ff;
+}
+
+.delete-checkbox:checked {
+    background: #238636;
+    border-color: #2ea043;
+    box-shadow: 0 0 6px #2ea043;
+}
+
+.delete-checkbox:checked::after {
+    content: "✔";
+    color: white;
+    font-size: 14px;
+    position: absolute;
+    top: -2px;
+    left: 3px;
 }
