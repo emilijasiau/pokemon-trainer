@@ -1,5 +1,12 @@
 const API_URL = "https://pokeapi.co/api/v2/pokemon/"
 
+let trainer = {
+    name: "Pagrindinis treneris",
+    level: 1,
+    xp: 0
+    
+};
+
 let canCatch = true;
 let randomPokemons = [];
 let collection = [];
@@ -7,6 +14,8 @@ let collection = [];
 function saveCollection() {
     localStorage.setItem("pokemonCollection", JSON.stringify(collection));
     updateFavoritesCount();
+    updateDashboard();
+    updateAchievements();
 } 
 
 function loadCollection() {
@@ -83,13 +92,52 @@ function renderRandomPokemons() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    loadCollection(); 
-    loadRandomPokemons();
-    renderCollection();
+    loadTrainer();                // trenerio XP
+    loadCollection(); // kolekciją iš LocalStorage
+     updateCaughtCount();   //sugauti pokemonai
+    loadRandomPokemons();         //10 atsitiktinių Pokemonų
+    renderCollection();           //atvaizduoja kolekciją
+    updateDashboard();            // statistiką
+    updateAchievements(); //PASIEKIMAI
+      loadAllPokemonNames(); //vardai
+    spawnFlyingPikachu();  //skraidantys pikaciu
 
     document.getElementById("btn-refresh-random")
         .addEventListener("click", refreshPokemons);
+
+    document.getElementById("collection-search-input")
+        .addEventListener("input", renderCollection);
+
+    document.getElementById("collection-sort")
+        .addEventListener("change", renderCollection);
+
+    document.getElementById("btn-clear-collection-search")
+        .addEventListener("click", () => {
+            document.getElementById("collection-search-input").value = "";
+            renderCollection();
+        });
 });
+
+let allPokemonNames = [];
+
+async function loadAllPokemonNames() {
+    const res = await fetch("https://pokeapi.co/api/v2/pokemon?limit=10000");
+    const data = await res.json();
+    allPokemonNames = data.results.map(p => p.name);
+}
+
+// COLLECTION SEARCH + SORT (filter sort map)
+function getProcessedCollection() {
+    const search = document.getElementById("collection-search-input").value.toLowerCase();
+    const sortBy = document.getElementById("collection-sort").value;
+
+    return collection
+        .filter(p => p.name.toLowerCase().includes(search)) // filter
+        .sort((a, b) => sortBy === "level" 
+            ? b.level - a.level 
+            : a.name.localeCompare(b.name)) // sort
+        .map(p => p);
+}
 
 function renderCollection() {
     const grid = document.getElementById("collection-grid");
@@ -100,7 +148,7 @@ function renderCollection() {
         return;
     }
     emptyMsg.hidden = true;
-     collection.forEach(p => {
+    getProcessedCollection().forEach(p => {
         const card = document.createElement("article");
         card.classList.add("pokemon-card");
         card.classList.add(`type-${p.types[0].type.name}`);
@@ -111,6 +159,7 @@ function renderCollection() {
     <p>XP: ${p.xp}/100</p>
     <img src="${p.sprites.front_default}">
     <p>Tipas: ${p.types[0].type.name}</p>
+    <p>Sugauta: ${p.caughtAt}</p>
     <button class="train-btn">Train</button>
     <button class="fav-btn">${p.isFavorite ? "★" : "☆"}</button>
 `;
@@ -126,11 +175,14 @@ function renderCollection() {
     renderCollection();
 });
          card.addEventListener("click", () => {
-    openModal(p);
+    openModal(p, true);
         });
          grid.appendChild(card);
     });
     updateFavoritesCount();
+    updateCaughtCount();
+    updateDashboard();
+    updateAchievements();
 }
 
 document.getElementById("btn-delete-selected").addEventListener("click", () => {
@@ -151,6 +203,7 @@ document.getElementById("btn-delete-selected").addEventListener("click", () => {
 
     saveCollection();
     renderCollection();
+    
 
     alert("Pažymėti Pokemonai ištrinti.");
 });
@@ -168,9 +221,14 @@ function trainPokemon(pokemon) {
     renderCollection();
 }
 
-function openModal(pokemon) {
+function openModal(pokemon, isFromCollection = false) {
     const overlay = document.getElementById("modal-overlay");
     overlay.hidden = false;
+
+    const deleteBtn = document.getElementById("btn-delete-selected");
+    if (deleteBtn) {
+        deleteBtn.style.display = isFromCollection ? "block" : "none";
+    }
     const modal = document.getElementById("modal");
 
 modal.classList.remove(
@@ -219,6 +277,8 @@ function catchPokemon(pokemon) {
         alert("Gali sugauti tik 1 Pokémoną! Paspausk mygtuką, kad gautum naujus.");
         return;
     }
+ const audio = document.getElementById("catch-sound");
+    if (audio) audio.play();
 
 if (collection.length >= 50) {
         alert("Kolekcija pilna! Maksimaliai 50 Pokemonų.");
@@ -242,13 +302,14 @@ if (collection.length >= 50) {
          height: pokemon.height,     
         level: 1,
         xp: 0, 
-        caughtAt: Date.now(),
+      caughtAt: new Date().toLocaleString(),
         isFavorite: false
     };
-
+addTrainerXp(10);
 collection.push(caught);
 saveCollection();
 renderCollection();
+updateCaughtCount();
 canCatch = false;
 }
 async function refreshPokemons() {
@@ -285,4 +346,207 @@ document.getElementById("modal-overlay").addEventListener("click", (e) => {
     if (e.target.id === "modal-overlay") {
         document.getElementById("modal-overlay").hidden = true;
     }
+});
+
+function saveTrainer() {
+    localStorage.setItem("trainerData", JSON.stringify(trainer));
+}
+
+function loadTrainer() {
+    const saved = localStorage.getItem("trainerData");
+    if (saved) trainer = JSON.parse(saved);
+    updateTrainerUI();
+}
+function addTrainerXp(amount) {
+    trainer.xp += amount;
+
+    while (trainer.xp >= 100) {
+        trainer.xp -= 100;
+        trainer.level++;
+        alert("Treneris pakilo į " + trainer.level + " lygį!");
+    }
+
+    saveTrainer();
+    updateTrainerUI();
+}
+function updateTrainerUI() {
+    document.getElementById("trainer-level").textContent = trainer.level;
+    document.getElementById("trainer-xp").textContent = trainer.xp;
+
+    document.getElementById("xp-progress").value = trainer.xp;
+    document.getElementById("xp-label").textContent =
+        `${trainer.xp} / 100 XP iki kito lygio`;
+}
+//ATNAUJINTI SUGAUTUS POKEMNONUS
+function updateCaughtCount() {
+    document.getElementById("trainer-caught-count").textContent = collection.length;
+}
+
+function updateDashboard() {
+    const totalCaught = collection.length;
+    document.getElementById("stat-total-caught").textContent = totalCaught;
+
+    if (totalCaught === 0) {
+        document.getElementById("stat-strongest").textContent = "-";
+        document.getElementById("stat-highest-level").textContent = "-";
+        document.getElementById("stat-most-common-type").textContent = "-";
+        document.getElementById("stat-total-xp").textContent = trainer.xp;
+        return;
+    }
+
+    const strongest = collection
+        .map(p => ({
+            name: p.name,
+            power: p.stats.reduce((sum, s) => sum + s.base_stat, 0)
+        }))
+        .sort((a, b) => b.power - a.power)[0];
+
+    document.getElementById("stat-strongest").textContent = strongest.name;
+
+    const highestLevel = Math.max(...collection.map(p => p.level));
+    document.getElementById("stat-highest-level").textContent = highestLevel;
+
+    const typeCounts = {};
+    collection.forEach(p => {
+        p.types.forEach(t => {
+            const type = t.type.name;
+            typeCounts[type] = (typeCounts[type] || 0) + 1;
+        });
+    });
+
+    const mostCommonType = Object.entries(typeCounts)
+        .sort((a, b) => b[1] - a[1])[0][0];
+
+    document.getElementById("stat-most-common-type").textContent = mostCommonType;
+
+    document.getElementById("stat-total-xp").textContent = trainer.xp;
+}
+function updateAchievements() {
+    const totalCaught = collection.length;
+
+    document.getElementById("ach-10-caught-icon").textContent =
+        totalCaught >= 10 ? "✅" : "⬜";
+
+    document.getElementById("ach-25-caught-icon").textContent =
+        totalCaught >= 25 ? "✅" : "⬜";
+
+    document.getElementById("ach-level-5-icon").textContent =
+        trainer.level >= 5 ? "✅" : "⬜";
+}
+
+document.getElementById("search-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const value = document.getElementById("search-input").value.trim().toLowerCase();
+    if (!value) return;
+
+    const pokemon = await getPokemon(value);
+
+    if (!pokemon) {
+        alert("Pokemon nerastas");
+        return;
+    }
+    openModal(pokemon, false);
+});
+
+document.getElementById("btn-random-encounter").addEventListener("click", async () => {
+    const id = Math.floor(Math.random() * 898) + 1;
+    const pokemon = await getPokemon(id);
+    if (pokemon) openModal(pokemon, false);
+});
+
+document.getElementById("search-input").addEventListener("input", () => {
+    const value = document.getElementById("search-input").value.toLowerCase();
+    const box = document.getElementById("search-suggestions");
+
+    box.innerHTML = "";
+
+    if (value.length === 0) return;
+
+    const matches = allPokemonNames.filter(name => name.startsWith(value)).slice(0, 10);
+
+    matches.forEach(name => {
+        const li = document.createElement("li");
+        li.textContent = name;
+
+        li.addEventListener("click", async () => {
+            const pokemon = await getPokemon(name);
+            if (pokemon) openModal(pokemon, false);
+
+            box.innerHTML = "";
+            document.getElementById("search-input").value = name;
+        });
+
+        box.appendChild(li);
+    });
+});
+
+//IŠVALYTI VISĄ ŽAIDIMO PROGRESĄ
+document.getElementById("btn-clear-storage").addEventListener("click", () => {
+    const confirmDelete = confirm("Ar tikrai norite ištrinti VISĄ žaidimo progresą ir pradėti iš naujo?");
+
+    if (!confirmDelete) return;
+
+    localStorage.clear();
+    location.reload();
+});
+
+function spawnFlyingPikachu() {
+    const container = document.getElementById("flying-pikachu-container");
+
+    for (let i = 0; i < 10; i++) {
+        const img = document.createElement("img");
+        img.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png";
+        img.classList.add("flying-pikachu");
+
+
+        img.style.top = Math.random() * 90 + "vh";
+
+        img.style.left = (Math.random() * -40 - 10) + "vw";
+
+        const flySpeed = 8 + Math.random() * 12;
+
+        const floatSpeed = 2 + Math.random() * 3;
+
+        img.style.animationDuration = `${flySpeed}s, ${floatSpeed}s`;
+
+        container.appendChild(img);
+    }
+}
+
+const searchInput = document.getElementById("collection-search-input");
+const suggestionsBox = document.getElementById("collection-search-suggestions");
+
+searchInput.addEventListener("input", () => {
+    const q = searchInput.value.toLowerCase();
+
+    if (q.length === 0) {
+        suggestionsBox.innerHTML = "";
+        suggestionsBox.style.display = "none";
+        renderCollection();
+        return;
+    }
+
+    const matches = collection.filter(p =>
+        p.name.toLowerCase().includes(q)
+    );
+
+    suggestionsBox.innerHTML = "";
+    suggestionsBox.style.display = "block";
+
+    matches.forEach(p => {
+        const item = document.createElement("div");
+        item.textContent = p.name;
+        item.addEventListener("click", () => {
+            searchInput.value = p.name;
+            suggestionsBox.style.display = "none";
+            renderFilteredCollection([p]);
+        });
+        suggestionsBox.appendChild(item);
+    });
+
+    if (matches.length === 0) {
+        suggestionsBox.innerHTML = "<div>Nerasta</div>";
+    }
+    renderFilteredCollection(matches);
 });

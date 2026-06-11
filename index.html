@@ -12,7 +12,7 @@
 <header>
     <h1>Pokemon Treneris</h1>
     <button id="theme-toggle">Perjungti temą</button>
-    <p>PokemonAPI</p>
+    <p id="trainer-name-display">Pagrindinis treneris</p>
 </header>
  <main>
    <section id="trainer-info">
@@ -26,17 +26,18 @@
       <progress id="xp-progress" value="0" max="100"></progress>
       <p id="xp-label">0 / 100 XP iki kito lygio</p>
 
-      <button id="btn-random-encounter">Atsitiktinis Pokemonas</button>
+      <button id="btn-random-encounter">Mylimiausias trenerio atsitiktinis Pokemonas šiandien</button>
     </section>  
 
 
  <section id="search-section">
       <h2>Paieška:</h2>
 
-      <form id="search-form">
-        <input id="search-input" type="text" placeholder="Ieškok pagal vardą..." />
-        <button type="submit">Ieškoti</button>
-      </form>
+      <form id="search-form" style="position: relative;">
+    <input id="search-input" type="text" placeholder="Ieškok pagal vardą..." />
+    <ul id="search-suggestions" class="suggestions"></ul>
+    <button type="submit">Ieškoti</button>
+</form>
 
       <button id="btn-refresh-random">Gauti naujus 10</button>
     </section>
@@ -58,9 +59,12 @@
         </select>
       </label>
 
-      <input id="collection-search-input" type="text" placeholder="Ieškoti kolekcijoje..." />
-      <button id="btn-clear-collection-search">Išvalyti</button>
+      <div class="collection-search-wrapper">
+    <input id="collection-search-input" type="text" placeholder="Ieškoti kolekcijoje..." />
+    <div id="collection-search-suggestions" class="suggestions"></div>
+</div>
 
+<button id="btn-clear-collection-search">Išvalyti</button>
       <article id="collection-grid"></article>
       <p id="collection-empty" hidden>Kolekcija tuščia</p>
     </section>
@@ -89,7 +93,6 @@
     </section>
 </main>
 
-
 <div id="modal-overlay" hidden>
     <section id="modal">
     <h2 id="modal-title">Pokemon informacija</h2>
@@ -99,6 +102,8 @@
 
     <p><strong>Tipai:</strong></p>
     <ul id="modal-types"></ul>
+
+    <p>Sugauta: ${p.caughtAt}</p>
 
     <p><strong>Gebėjimai:</strong></p>
     <ul id="modal-abilities"></ul>
@@ -112,9 +117,14 @@
   </section>
 
  </div>
+
+ <div id="flying-pikachu-container"></div>
+
  <footer>
     <p>© 2026 Pokemon Treneris</p>
   </footer>
 <script src="script.js"></script>
+<audio id="catch-sound" src="catch.mp3" preload="auto"></audio>
+
 </body>
 </html>
