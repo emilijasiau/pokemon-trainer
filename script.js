@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 });
 
-let allPokemonNames = [];
+let allPokemonNames = []; // pokemonu vardai bendrai paieškai
 
 async function loadAllPokemonNames() {
     const res = await fetch("https://pokeapi.co/api/v2/pokemon?limit=10000");
@@ -126,16 +126,16 @@ async function loadAllPokemonNames() {
     allPokemonNames = data.results.map(p => p.name);
 }
 
-// COLLECTION SEARCH + SORT (filter sort map)
+//  (filter sort map)
 function getProcessedCollection() {
     const search = document.getElementById("collection-search-input").value.toLowerCase();
     const sortBy = document.getElementById("collection-sort").value;
 
     return collection
-        .filter(p => p.name.toLowerCase().includes(search)) // filter
+        .filter(p => p.name.toLowerCase().includes(search))
         .sort((a, b) => sortBy === "level" 
             ? b.level - a.level 
-            : a.name.localeCompare(b.name)) // sort
+            : a.name.localeCompare(b.name))
         .map(p => p);
 }
 
@@ -220,7 +220,7 @@ function trainPokemon(pokemon) {
     saveCollection();
     renderCollection();
 }
-
+//išokstantys lanagi su info
 function openModal(pokemon, isFromCollection = false) {
     const overlay = document.getElementById("modal-overlay");
     overlay.hidden = false;
@@ -271,7 +271,7 @@ modal.classList.remove(
     });
         modal.hidden = false;
 }
-
+//ribojimai pokemonu gaudymui, kolekcijos limitas 50 vnt
 function catchPokemon(pokemon) {
     if (!canCatch) {
         alert("Gali sugauti tik 1 Pokémoną! Paspausk mygtuką, kad gautum naujus.");
